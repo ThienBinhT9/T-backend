@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "BAD_REQUEST": "Bad request",
+    "VALIDATION_FAILED": "Invalid input data",
+    "UNAUTHORIZED": "Authentication is required to continue",
+    "FORBIDDEN": "You do not have permission to perform this action",
+    "ROUTE_NOT_FOUND": "The requested route was not found",
+    "PAYLOAD_TOO_LARGE": "Request payload exceeds the maximum allowed size",
+    "RATE_LIMIT_EXCEEDED": "Too many requests, please try again later",
+    "INTERNAL_SERVER_ERROR": "An internal server error occurred, please try again later",
+    "SERVICE_UNAVAILABLE": "Service is temporarily unavailable, please try again later"
+  }
+}

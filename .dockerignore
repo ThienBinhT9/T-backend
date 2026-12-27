@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules
+dist
+coverage
+
+# Git & IDE
+.git
+.github
+.vscode
+.idea
+
+# Secret environment files (never bake into Docker image)
+.env
+.env.*
+
+# Non-runtime directories & docs
+test
+docs
+scripts
+*.md
+*.log
+.DS_Store

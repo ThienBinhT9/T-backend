@@ -1,0 +1,39 @@
+{
+  "invalid_type": {
+    "required": "This field is required",
+    "default": "Invalid data type (expected {{expected}})"
+  },
+  "invalid_format": {
+    "email": "Invalid email address",
+    "uuid": "Invalid UUID format",
+    "url": "Invalid URL format",
+    "datetime": "Invalid ISO datetime format",
+    "date": "Invalid date format",
+    "time": "Invalid time format",
+    "regex": "Value does not match the required pattern",
+    "default": "Invalid data format"
+  },
+  "too_small": {
+    "string": "Must contain at least {{minimum}} characters",
+    "exact_string": "Must contain exactly {{minimum}} characters",
+    "number": "Value must be greater than or equal to {{minimum}}",
+    "number_exclusive": "Value must be greater than {{minimum}}",
+    "array": "Array must contain at least {{minimum}} items",
+    "exact_array": "Array must contain exactly {{minimum}} items",
+    "default": "Minimum allowed value is {{minimum}}"
+  },
+  "too_big": {
+    "string": "Must contain at most {{maximum}} characters",
+    "exact_string": "Must contain exactly {{maximum}} characters",
+    "number": "Value must be less than or equal to {{maximum}}",
+    "number_exclusive": "Value must be less than {{maximum}}",
+    "array": "Array must contain at most {{maximum}} items",
+    "exact_array": "Array must contain exactly {{maximum}} items",
+    "default": "Maximum allowed value is {{maximum}}"
+  },
+  "unrecognized_keys": "Unrecognized field is not allowed: {{key}}",
+  "invalid_value": "Invalid value (allowed options: {{values}})",
+  "not_multiple_of": "Value must be a multiple of {{divisor}}",
+  "invalid_union": "Input does not match any allowed union schema",
+  "custom": "Value failed custom validation check"
+}

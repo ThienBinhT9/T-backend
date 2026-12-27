@@ -1,0 +1,81 @@
+name: CI Verify
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Unit & Behavioral E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: trendify_test
+          TZ: UTC
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d trendify_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=5
+
+    env:
+      NODE_ENV: test
+      CLIENT_API_PORT: 3100
+      ADMIN_API_PORT: 3101
+      CLIENT_CORS_ORIGINS: http://localhost:5173
+      ADMIN_CORS_ORIGINS: http://localhost:5174
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/trendify_test
+      REDIS_URL: redis://localhost:6379/1
+      RABBITMQ_URL: amqp://trendify:trendify@localhost:5672
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
+
+      - name: Enable Corepack (Yarn)
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Apply Drizzle migrations to trendify_test
+        run: NODE_ENV=test yarn db:migrate
+
+      - name: Run full verification funnel (Typecheck + Lint + Unit + E2E)
+        run: yarn verify
+
+      - name: Verify SWC production builds for all 3 apps
+        run: |
+          yarn nest build client-api
+          yarn nest build admin-api
+          yarn nest build worker

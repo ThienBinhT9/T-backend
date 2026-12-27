@@ -1,0 +1,38 @@
+export const INFRA_DLX_EXCHANGE = 'trendify.infra.dlx';
+export const AMQP_PING_EXCHANGE = 'amq.direct';
+export const DEFAULT_QUEUE_TYPE = 'quorum' as const;
+export const DEFAULT_QUEUE_MAX_RETRIES = 3;
+export const DEFAULT_QUEUE_RETRY_DELAY_MS = 5000;
+export const DEFAULT_RECONNECT_JITTER_RATIO = 0.2;
+
+export const QUEUE_HEADERS = {
+  CORRELATION_ID: 'x-correlation-id',
+  LOCALE: 'x-locale',
+  RETRY_COUNT: 'x-retry-count',
+  DEATH_REASON: 'x-death-reason',
+  ERROR_CODE: 'x-error-code',
+  ERROR_MESSAGE: 'x-error-message',
+  FAILED_AT: 'x-failed-at',
+  LAST_ERROR_MESSAGE: 'x-last-error-message',
+  LAST_FAILED_AT: 'x-last-failed-at',
+  ORIGINAL_EXCHANGE: 'x-original-exchange',
+  ORIGINAL_ROUTING_KEY: 'x-original-routing-key',
+} as const;
+
+export const QUEUE_DEATH_REASONS = {
+  INVALID_JSON: 'INVALID_JSON',
+  INVALID_ENVELOPE: 'INVALID_ENVELOPE',
+  VALIDATION_FAILED: 'VALIDATION_FAILED',
+  DOMAIN_EXCEPTION: 'DOMAIN_EXCEPTION',
+  NON_RETRYABLE_ERROR: 'NON_RETRYABLE_ERROR',
+  MAX_RETRIES_EXCEEDED: 'MAX_RETRIES_EXCEEDED',
+} as const;
+
+export const QUEUE_ERROR_CODES = {
+  PUBLISH_IN_TRANSACTION: 'QUEUE_PUBLISH_IN_TRANSACTION',
+  NOT_CONNECTED: 'QUEUE_NOT_CONNECTED',
+  SHUTTING_DOWN: 'QUEUE_SHUTTING_DOWN',
+  PUBLISH_TIMEOUT: 'QUEUE_PUBLISH_TIMEOUT',
+  PUBLISH_NACKED: 'QUEUE_PUBLISH_NACKED',
+  INVALID_TOPOLOGY: 'QUEUE_INVALID_TOPOLOGY',
+} as const;

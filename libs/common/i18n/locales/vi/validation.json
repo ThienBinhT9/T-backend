@@ -1,0 +1,39 @@
+{
+  "invalid_type": {
+    "required": "Trường này là bắt buộc",
+    "default": "Kiểu dữ liệu không hợp lệ (mong đợi {{expected}})"
+  },
+  "invalid_format": {
+    "email": "Địa chỉ email không hợp lệ",
+    "uuid": "Định dạng UUID không hợp lệ",
+    "url": "Đường dẫn URL không hợp lệ",
+    "datetime": "Định dạng ngày giờ ISO không hợp lệ",
+    "date": "Định dạng ngày không hợp lệ",
+    "time": "Định dạng giờ không hợp lệ",
+    "regex": "Giá trị không đúng định dạng yêu cầu",
+    "default": "Định dạng dữ liệu không hợp lệ"
+  },
+  "too_small": {
+    "string": "Phải có ít nhất {{minimum}} ký tự",
+    "exact_string": "Phải có đúng {{minimum}} ký tự",
+    "number": "Giá trị phải lớn hơn hoặc bằng {{minimum}}",
+    "number_exclusive": "Giá trị phải lớn hơn {{minimum}}",
+    "array": "Danh sách phải có ít nhất {{minimum}} phần tử",
+    "exact_array": "Danh sách phải có đúng {{minimum}} phần tử",
+    "default": "Giá trị tối thiểu là {{minimum}}"
+  },
+  "too_big": {
+    "string": "Không được vượt quá {{maximum}} ký tự",
+    "exact_string": "Phải có đúng {{maximum}} ký tự",
+    "number": "Giá trị phải nhỏ hơn hoặc bằng {{maximum}}",
+    "number_exclusive": "Giá trị phải nhỏ hơn {{maximum}}",
+    "array": "Danh sách không được vượt quá {{maximum}} phần tử",
+    "exact_array": "Danh sách phải có đúng {{maximum}} phần tử",
+    "default": "Giá trị tối đa là {{maximum}}"
+  },
+  "unrecognized_keys": "Trường dữ liệu không được phép: {{key}}",
+  "invalid_value": "Giá trị không hợp lệ (chỉ chấp nhận: {{values}})",
+  "not_multiple_of": "Giá trị phải là bội số của {{divisor}}",
+  "invalid_union": "Dữ liệu không khớp với bất kỳ định dạng hợp lệ nào",
+  "custom": "Giá trị không thỏa mãn điều kiện kiểm tra"
+}

@@ -1,0 +1,33 @@
+{
+  "users": [
+    {
+      "name": "trendify",
+      "password": "trendify",
+      "tags": ["administrator"]
+    }
+  ],
+  "vhosts": [
+    {
+      "name": "/"
+    },
+    {
+      "name": "trendify_test"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "trendify",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    },
+    {
+      "user": "trendify",
+      "vhost": "trendify_test",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ]
+}

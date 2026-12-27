@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "trendify-postgres": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const fs=require('node:fs'),path=require('node:path'),url=require('node:url');const p=[process.cwd(),path.resolve(process.cwd(),'../../..')].map(d=>path.resolve(d,'scripts/mcp/postgres-readonly-mcp.mjs')).find(fs.existsSync);if(!p){console.error('Cannot locate postgres-readonly-mcp.mjs from',process.cwd());process.exit(1)}import(url.pathToFileURL(p).href);"
+      ]
+    }
+  }
+}
