@@ -42,15 +42,31 @@ jobs:
           --health-timeout=3s
           --health-retries=5
 
+      rabbitmq:
+        image: rabbitmq:4-management-alpine
+        env:
+          RABBITMQ_DEFAULT_USER: trendify
+          RABBITMQ_DEFAULT_PASS: trendify
+        ports:
+          - 5672:5672
+          - 15672:15672
+        options: >-
+          --health-cmd="rabbitmq-diagnostics -q ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
     env:
       NODE_ENV: test
       CLIENT_API_PORT: 3100
       ADMIN_API_PORT: 3101
+      SELLER_API_PORT: 3102
       CLIENT_CORS_ORIGINS: http://localhost:5173
       ADMIN_CORS_ORIGINS: http://localhost:5174
+      SELLER_CORS_ORIGINS: http://localhost:5175
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/trendify_test
       REDIS_URL: redis://localhost:6379/1
-      RABBITMQ_URL: amqp://trendify:trendify@localhost:5672
+      RABBITMQ_URL: amqp://trendify:trendify@localhost:5672/trendify_test
 
     steps:
       - name: Checkout repository
@@ -74,8 +90,9 @@ jobs:
       - name: Run full verification funnel (Typecheck + Lint + Unit + E2E)
         run: yarn verify
 
-      - name: Verify SWC production builds for all 3 apps
+      - name: Verify SWC production builds for all 4 apps
         run: |
           yarn nest build client-api
+          yarn nest build seller-api
           yarn nest build admin-api
           yarn nest build worker
